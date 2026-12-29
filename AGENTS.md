@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy shared across pages (services, projects, process steps) lives in `src/lib/site-data.ts`; pages read from it. Why: one place to edit content.
+- The header and footer render in `src/routes/__root.tsx` around `<Outlet />`. Why: every page shares them.
+- The site is dark-only: palette tokens are defined once in `:root` in `src/styles.css`, with no `.dark` block. Why: a single visual direction.
+- Form submissions are validated with a shared zod schema (`src/lib/*-schema.ts`), saved by a `*.server.ts` helper with the admin client, then the owner is notified with `notifyOwner`. Why: visitors never get direct table access.
